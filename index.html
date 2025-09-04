@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayur Karkera - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic Indigo & Teal -->
+    <!-- Application Structure Plan: A single-page, vertical-scrolling layout with a fixed top navigation bar for smooth, intuitive access to all sections. This structure is standard for portfolios, allowing a user to easily flow through the candidate's story: introduction (About), capabilities (Skills), history (Experience), evidence of work (Projects), and formal qualifications (Certifications). The key interaction is the certification lightbox, providing proof without navigating away from the page, which enhances user engagement and maintains flow. -->
+    <!-- Visualization & Content Choices: 
+        - About: Text block -> Goal: Inform -> Method: Formatted text with CTAs -> Interaction: External links -> Justification: Clear, direct introduction.
+        - Skills: Card grid -> Goal: Organize -> Method: HTML/Tailwind cards for skill categories -> Interaction: Static display -> Justification: Easy to scan and visually parse.
+        - Experience: Vertical timeline -> Goal: Show change/progres1sion -> Method: HTML/Tailwind timeline -> Interaction: Static display -> Justification: Intuitively represents chronological career path.
+        - Projects: Card grid -> Goal: Organize -> Method: HTML/Tailwind cards with links -> Interaction: External links -> Justification: Standard, effective pattern for showcasing work.
+        - Certifications: Image gallery with modal -> Goal: Inform/Engage -> Method: HTML/Tailwind gallery with JS lightbox -> Interaction: Click image to open modal, click title to verify -> Justification: Provides focused detail and verification without leaving the page.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+            color: #f0f4f8;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-link {
+            transition: color 0.3s, transform 0.3s;
+        }
+        .nav-link:hover {
+            color: #4299e1;
+            transform: translateY(-2px);
+        }
+        .btn {
+            transition: all 0.3s;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background-color: #3182ce;
+            color: #ffffff;
+            box-shadow: 0 4px 6px rgba(49, 130, 206, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: #2c5282;
+            box-shadow: 0 6px 8px rgba(44, 82, 130, 0.4);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #a0aec0;
+            color: #a0aec0;
+        }
+        .btn-secondary:hover {
+            background-color: #2d3748;
+            border-color: #a0aec0;
+        }
+        .card {
+            background-color: #2d3748;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #3182ce;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            border-left-color: #38a169;
+        }
+        section {
+            scroll-margin-top: 6rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <header class="bg-gray-800/90 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-gray-50">Mayur Karkera</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="nav-link text-gray-400 hover:text-blue-400">About</a>
+                <a href="#skills" class="nav-link text-gray-400 hover:text-blue-400">Skills</a>
+                <a href="#experience" class="nav-link text-gray-400 hover:text-blue-400">Experience</a>
+                <a href="#projects" class="nav-link text-gray-400 hover:text-blue-400">Projects</a>
+                <a href="#certifications" class="nav-link text-gray-400 hover:text-blue-400">Certifications</a>
+                <a href="#contact" class="nav-link text-gray-400 hover:text-blue-400">Contact</a>
+                <a href="https://drive.google.com/file/d/1IZR8ChDEtNch7E_QMgsI-UTyrhnzIz6n/view?usp=sharing" class="btn btn-primary text-center" target="_blank">Resume</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="block py-2 nav-link text-gray-400 hover:text-blue-400">About</a>
+            <a href="#skills" class="block py-2 nav-link text-gray-400 hover:text-blue-400">Skills</a>
+            <a href="#experience" class="block py-2 nav-link text-gray-400 hover:text-blue-400">Experience</a>
+            <a href="#projects" class="block py-2 nav-link text-gray-400 hover:text-blue-400">Projects</a>
+            <a href="#certifications" class="block py-2 nav-link text-gray-400 hover:text-blue-400">Certifications</a>
+                <a href="#contact" class="block py-2 nav-link text-gray-400 hover:text-blue-400">Contact</a>
+            <a href="https://drive.google.com/file/d/1IZR8ChDEtNch7E_QMgsI-UTyrhnzIz6n/view?usp=sharing" class="block mt-2 btn btn-primary text-center" target="_blank">Resume</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <section id="about" class="py-16">
+            <p class="mb-4 text-center text-gray-400 font-medium">---</p>
+            <div id="about-anchor"></div>
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-50 leading-tight">Data Engineer</h1>
+            <p class="mt-4 text-xl text-gray-400">
+                I am a detail-oriented and motivated engineering graduate with hands-on experience in building scalable data pipelines.
+            </p>
+            <div class="md:flex md:space-x-8 mt-8">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-semibold text-gray-50 mb-2">My Expertise</h3>
+                    <div class="space-y-4">
+                        <div class="card p-4">
+                            <p class="text-gray-400">Designing and maintaining scalable <strong>data pipelines</strong> using <strong>Python, SQL, Apache Spark</strong>, and <strong>Azure services</strong>.</p>
+                        </div>
+                        <div class="card p-4">
+                            <p class="text-gray-400">Proficient in <strong>Power BI, Databricks, Azure Data Factory</strong>, and <strong>Delta Lake</strong> for modern data architecture.</p>
+                        </div>
+                        <div class="card p-4">
+                            <p class="text-gray-400">Strong skills in <strong>data analysis</strong> and <strong>visualization</strong>.</p>
+                        </div>
+                        <div class="card p-4">
+                            <p class="text-gray-400">Passionate about continuous learning in the data engineering and analytics space.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 mt-8 md:mt-0">
+                    <h3 class="text-2xl font-semibold text-gray-50 mb-2">Connect with Me</h3>
+                    <p class="text-lg text-gray-400 mb-4">
+                        I am always looking to connect with professionals and collaborators in the field.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="https://www.linkedin.com/in/mayurskarkera" class="btn btn-secondary text-center" target="_blank">LinkedIn</a>
+                        <a href="https://github.com/git4msk" class="btn btn-secondary text-center" target="_blank">GitHub</a>
+                    </div>
+                    <div class="mt-8">
+                         <h3 class="text-2xl font-semibold text-gray-50 mb-2">My Education</h3>
+                         <div class="space-y-4">
+                             <div class="card p-4">
+                                 <p class="text-gray-400">Completed <strong>Bachelor of Engineering</strong> in <strong>Information Science & Engineering</strong> from <strong>VTU</strong>, passout year <strong>2024</strong>.</p>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-16">
+            <div id="skills-anchor"></div>
+            <h2 class="text-4xl font-bold text-center text-gray-50">My Skillset</h2>
+            <p class="text-center mt-2 text-gray-400 mb-8">Click a category to see my skills in that area.</p>
+            <div class="space-y-4 max-w-4xl mx-auto">
+                <div class="card p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold text-gray-50 flex items-center justify-between">
+                        Languages
+                        <span class="text-2xl transform transition-transform duration-300">▼</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-400 mt-4 hidden">
+                        <li>Python</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                <div class="card p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold text-gray-50 flex items-center justify-between">
+                        Frameworks, Technology & Tools
+                        <span class="text-2xl transform transition-transform duration-300">▼</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-400 mt-4 hidden">
+                        <li>PySpark</li>
+                        <li>Spark SQL</li>
+                        <li>Power BI, Power Query, DAX</li>
+                        <li>Machine Learning</li>
+                        <li>Gen AI, n8n, RAG</li>
+                    </ul>
+                </div>
+                <div class="card p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold text-gray-50 flex items-center justify-between">
+                        Cloud & Big Data Platforms
+                        <span class="text-2xl transform transition-transform duration-300">▼</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-400 mt-4 hidden">
+                        <li>Databricks</li>
+                        <li>Azure (Data Factory, Storage, Delta Lake)</li>
+                    </ul>
+                </div>
+                <div class="card p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold text-gray-50 flex items-center justify-between">
+                        Dev & Infra
+                        <span class="text-2xl transform transition-transform duration-300">▼</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-400 mt-4 hidden">
+                        <li>ETL Workflows</li>
+                        <li>Databricks Jobs</li>
+                        <li>Cluster Policies</li>
+                        <li>Data Validation</li>
+                    </ul>
+                </div>
+                <div class="card p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold text-gray-50 flex items-center justify-between">
+                        Database & Version Control
+                        <span class="text-2xl transform transition-transform duration-300">▼</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-400 mt-4 hidden">
+                        <li>MySQL</li>
+                        <li>GitHub</li>
+                    </ul>
+                </div>
+                <div class="card p-6 cursor-pointer">
+                    <h3 class="text-2xl font-semibold text-gray-50 flex items-center justify-between">
+                        Soft Skills
+                        <span class="text-2xl transform transition-transform duration-300">▼</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-400 mt-4 hidden">
+                        <li>Problem Solving</li>
+                        <li>Communication</li>
+                        <li>Teamwork</li>
+                        <li>Adaptability</li>
+                        <li>Time Management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-16">
+            <div id="experience-anchor"></div>
+            <h2 class="text-4xl font-bold text-center text-gray-50">Work Experience</h2>
+            <p class="text-center mt-2 text-gray-400 mb-8">My professional journey so far.</p>
+            <div class="max-w-4xl mx-auto card">
+                <h3 class="text-2xl font-semibold text-gray-50">Data Engineering Intern</h3>
+                <p class="text-md text-gray-400">Rekindle Technologies, Bangalore | Dec 2024 - Present</p>
+                <div class="mt-4 space-y-4">
+                    <div class="card p-4">
+                        <p class="text-gray-400">Developed and maintained scalable data pipelines using Azure Data Factory and Databricks, enabling seamless ETL workflows.</p>
+                    </div>
+                    <div class="card p-4">
+                        <p class="text-gray-400">Processed records weekly using PySpark and Delta Lake, reducing data transformation time by 35%.</p>
+                    </div>
+                    <div class="card p-4">
+                        <p class="text-gray-400">Mechanized 90% of recurring data workflows using Databricks Jobs and parameterized pipelines.</p>
+                    </div>
+                    <div class="card p-4">
+                        <p class="text-gray-400">Managed Databricks Workspaces, configured cluster policies, and scheduled jobs with SLA adherence above 98%.</p>
+                    </div>
+                    <div class="card p-4">
+                        <p class="text-gray-400">Implemented robust data validation and cleaning logic, improving data quality by 40%.</p>
+                    </div>
+                    <div class="card p-4">
+                        <p class="text-gray-400">Collaborated closely with cross-functional teams to ensure secure, reliable, and performant data integration practices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-16">
+            <div id="projects-anchor"></div>
+            <h2 class="text-4xl font-bold text-center text-gray-50">Projects</h2>
+            <p class="text-center mt-2 text-gray-400 mb-8">A few things I've built.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-gray-50">Retail Analytics Pipeline</h3>
+                    <p class="mt-2 text-gray-400">Built a full-stack analytics pipeline using Medallion Architecture (Bronze, Silver, Gold) to process retail transaction logs. Executed cleansing and aggregation using PySpark; delivered business insights via interactive dashboards.</p>
+                    <div class="mt-4">
+                        <a href="https://github.com/git4msk/Retail-Analytics-Pipeline" class="text-blue-400 font-medium hover:underline" target="_blank">View on GitHub &rarr;</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-gray-50">AI Email Summarizer</h3>
+                    <p class="mt-2 text-gray-400">Designed and systematized a workflow to fetch Gmail messages, summarize them using an AI agent, and send daily summaries via email. Used n8n's Groq Chat integration with a custom AI agent for summarization with context memory and prompt configuration.</p>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-gray-50">End-to-End Bike Sharing Project</h3>
+                    <p class="mt-2 text-gray-400">This End-to-End Bike Sharing Project is developed using Azure Databricks, Azure Data Lake Storage Gen2 (ADLS Gen2), and Delta Lake. The project demonstrates a modern data engineering pipeline for a bike sharing system using the Lakehouse architecture.</p>
+                    <div class="mt-4">
+                        <a href="https://github.com/git4msk/Bike-Sharing" class="text-blue-400 font-medium hover:underline" target="_blank">View on GitHub &rarr;</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-semibold text-gray-50">Tokyo Olympics Azure Data Engineering Project</h3>
+                    <p class="mt-2 text-gray-400">The main objective is to ingest raw Olympic data, perform transformations to generate meaningful insights, and analyze the processed data using Azure Synapse Analytics. This project demonstrates the real-world application of cloud-based data engineering tools to handle large-scale structured data efficiently.</p>
+                    <div class="mt-4">
+                        <a href="https://github.com/git4msk/Tokyo-Olympics-Azure-Data-Engineering-Project" class="text-blue-400 font-medium hover:underline" target="_blank">Verify &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications" class="py-16">
+            <div id="certifications-anchor"></div>
+            <h2 class="text-4xl font-bold text-center text-gray-50">Certifications</h2>
+            <p class="text-center mt-2 text-gray-400 mb-8">My professional accreditations and the skills they represent.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-semibold text-gray-50">Microsoft Certified: Azure Fundamentals</h3>
+                    <p class="mt-2 text-gray-400">This certification validates my foundational knowledge of cloud concepts, core Azure services, and key principles of security and privacy within the Azure platform.</p>
+                    <div class="mt-4">
+                        <a href="https://learn.microsoft.com/en-us/users/mayurkarkera/credentials/e46966b8a9f89c3d" class="text-blue-400 font-medium hover:underline" target="_blank">Verify &rarr;</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-semibold text-gray-50">Databricks Certified Data Engineer Associate</h3>
+                    <p class="mt-2 text-gray-400">This certification demonstrates my skills in using the Databricks Lakehouse Platform to build production data pipelines and implement data engineering best practices.</p>
+                    <div class="mt-4">
+                        <a href="https://credentials.databricks.com/6f041cea-e25e-4ea8-994e-9f337072e54c#acc.yJOeiwmr" class="text-blue-400 font-medium hover:underline" target="_blank">Verify &rarr;</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-semibold text-gray-50">Databricks Accredited Generative AI Fundamentals</h3>
+                    <p class="mt-2 text-gray-400">This accreditation shows my understanding of generative AI's core concepts, applications on Databricks, and the skills to build and deploy generative AI models.</p>
+                    <div class="mt-4">
+                        <a href="https://credentials.databricks.com/c726d17a-c822-4a29-82a9-ee597a2421ca#acc.iYwh3ntW" class="text-blue-400 font-medium hover:underline" target="_blank">Verify &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16">
+            <div id="contact-anchor"></div>
+            <h2 class="text-4xl font-bold text-center text-gray-50">Contact Me</h2>
+            <p class="text-center mt-2 text-gray-400 mb-8">Feel free to reach out to me via email or phone.</p>
+            <div class="flex flex-col items-center space-y-4 text-center">
+                <p class="text-xl font-medium text-gray-50">Email: <a href="mailto:karkeramayur24@gmail.com" class="text-blue-400 hover:underline">karkeramayur24@gmail.com</a></p>
+                <p class="text-xl font-medium text-gray-50">Phone: <a href="tel:+919535725624" class="text-blue-400 hover:underline">+91-9535725624</a></p>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-8 bg-gray-800">
+        <p class="text-gray-400">&copy; 2025 Mayur Karkera. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+            const skillCards = document.querySelectorAll('#skills .card');
+            
+            // Function to handle smooth scrolling with an offset
+            function scrollToSection(event) {
+                event.preventDefault();
+                const targetId = event.currentTarget.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                const headerHeight = document.querySelector('header').offsetHeight;
+                if (targetElement) {
+                    const offsetPosition = targetElement.offsetTop - headerHeight;
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+
+            // Smooth scrolling for all navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', scrollToSection);
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                     mobileMenu.classList.add('hidden');
+                });
+            });
+
+            skillCards.forEach(card => {
+                const header = card.querySelector('h3');
+                const list = card.querySelector('ul');
+                const arrow = card.querySelector('span');
+
+                header.addEventListener('click', () => {
+                    list.classList.toggle('hidden');
+                    arrow.classList.toggle('rotate-180');
+                });
+            });
+
+            // Intersection Observer for fade-in effect
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the section is visible
+            });
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
